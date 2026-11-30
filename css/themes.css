@@ -1,0 +1,379 @@
+/* ══════════════════════════════════════════════════════════════════
+   ТЕМА «КОРАЛЛ»
+
+   Единственная тема приложения. Атрибут data-theme="coral" стоит на
+   html всегда (ставится ещё до первой отрисовки в index.html).
+   Свой цвет фона из «Оформления» ставится инлайн на html и
+   перекрывает --bg темы; цвета режимов, заданные вручную, — тоже.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Поверхности, которые получают «материал» темы */
+:root[data-theme] .glass, :root[data-theme] .kb-main, :root[data-theme] .kb-loose, :root[data-theme] .kb-board-head,
+:root[data-theme] :is(.fin-head, .kb-col),
+:root[data-theme] .sheet, :root[data-theme] .editor, :root[data-theme] .drawer, :root[data-theme] .cmenu, :root[data-theme] .auth,
+:root[data-theme] .searchpanel, :root[data-theme] .person-editor, :root[data-theme] .toast,
+:root[data-theme] .tpill, :root[data-theme] .cgroup, :root[data-theme] .sub-panel {
+  border: var(--t-bw, 0) solid var(--brd);
+}
+
+/* Шрифт интерфейса и заголовков — от темы */
+:root[data-theme] body, :root[data-theme] button, :root[data-theme] input,
+:root[data-theme] textarea, :root[data-theme] select { font-family: var(--font-ui); }
+:root[data-theme] .topbar::before, :root[data-theme] .kb-board-title, :root[data-theme] .notes-day-label,
+:root[data-theme] .drawer h3, :root[data-theme] .notes-list-head h3, :root[data-theme] .kb-title,
+:root[data-theme] .ed-title, :root[data-theme] .fin-hero b,
+:root[data-theme] .cgroup-name {
+  font-family: var(--font-head);
+}
+
+/* ══════════════ Акцент режима ══════════════
+   Работа / Дом / Учёба / Все должны узнаваться с первого взгляда в
+   любой теме. --accent — цвет текущего режима; он красит:
+   • внутреннее свечение основных панелей — отсвет от верхнего края
+     внутрь и едва заметная цветная обводка (сила — --mode-inner);
+   • заголовки разделов и блока недели;
+   • отсвет фона (сила — --mode-glow, у каждой темы своя);
+   • выделение текста, курсор, флажки и ползунки.
+   Темы ниже могут переопределить любой пункт в своей манере. */
+:root[data-theme] { --mode-glow: 22%; --mode-inner: 34%; }
+html[data-theme] {
+  background:
+    radial-gradient(760px 520px at 8% 0%, color-mix(in srgb, var(--accent) var(--mode-glow), transparent), transparent 72%),
+    radial-gradient(620px 460px at 100% 100%, color-mix(in srgb, var(--accent) calc(var(--mode-glow) * .55), transparent), transparent 72%),
+    radial-gradient(900px 600px at 50% 100%, var(--time-atmosphere), transparent 70%),
+    var(--bg);
+}
+
+/* Плавная смена свечения — без своего transition: он затирал анимации
+   самих панелей (выезд колонки заметок, сдвиги блоков недели) */
+:root[data-theme] .topbar::before, :root[data-theme] :is(.kb-board-title, .kb-title, .ed-title) { color: var(--accent); transition: color var(--dur-mode) var(--ease-mode); }
+:root[data-theme] ::selection { background: color-mix(in srgb, var(--accent) 32%, transparent); }
+:root[data-theme] :is(input, textarea, [contenteditable="true"]) { caret-color: var(--accent); accent-color: var(--accent); }
+:root[data-theme] :is(.r-row, .m-task:not(.drum-current)):hover {
+  background: color-mix(in srgb, var(--task-hover-color, var(--accent)) 6%, transparent);
+}
+:root[data-theme][data-mode="all"] { --task-hover-color: var(--text); }
+:root[data-theme="coral"]  { --mode-glow: 18%; --mode-inner: 30%; }
+
+/* ══════════════ 7. КОРАЛЛ ══════════════
+   По мотивам DESIGN.md «Midnight command center, coral neon»:
+   почти чёрный холст, ступени поверхности едва заметны, панели
+   очерчены не тенью, а «клавишной» обводкой — тонкое кольцо, блик
+   сверху и вдавленный низ. Акцент один — коралловый, и он только
+   метка: кнопки действий нейтральные светло-серые с тёмным текстом.
+   Inter с чуть положительной разрядкой и не жирные заголовки,
+   служебные подписи — моноширинным капсом. */
+:root[data-theme="coral"], :root[data-theme="coral"] body {
+  --bg: #040506;
+  --bg-mesh:
+    radial-gradient(70% 38% at 50% -6%, rgba(4, 63, 150, .55) 0%, rgba(6, 18, 37, .2) 55%, transparent 75%),
+    radial-gradient(40% 18% at 78% 4%, rgba(255, 99, 99, .22) 0%, transparent 70%);
+  --tint: var(--glass);   /* .glass подмешивает --tint 5% — без этого плотная панель была бы на 95% */
+  --text: #ffffff; --dim: #9c9c9d; --c-todo: rgba(255, 255, 255, .42);
+  /* Стекло: полупрозрачная тёмная панель, сквозь размытие виден фон;
+     плотность — ползунок «Прозрачность панелей» (--panel-a) */
+  --glass: color-mix(in srgb, #14151a calc(var(--panel-a, .1) * 100%), transparent);
+  --card: rgba(255, 255, 255, .05);
+  --brd: #363739; --panel-solid: #0b0c0e;
+  /* без обводки: блик сверху и мягкая тень под панелью (как панели задач) */
+  --shadow: rgba(255, 255, 255, .08) 0 1px 0 0 inset, rgba(0, 0, 0, .18) 0 -1px 0 0 inset, 0 18px 40px -22px rgba(0, 0, 0, .6);
+  --inner-glow: 0 0 0 transparent;
+  --t-bw: 0px; --r-lg: 22px; --r-md: 10px;
+  --font-ui: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-meta: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --c-done: #59d499; --c-started: #ffc062; --c-skipped: #ff6363; --c-postponed: #56c2ff;
+  /* Залитые кнопки — цвета текущего режима (тёмный текст на них) */
+  --accent-deep: var(--accent);
+}
+:root[data-theme="coral"] { --panel-a: .1; }
+:root[data-theme="coral"] body { letter-spacing: .01em; font-feature-settings: "calt", "kern", "liga", "ss03"; }
+/* Заголовки шепчут: размер вместо жирности */
+:root[data-theme="coral"] .topbar::before, :root[data-theme="coral"] .kb-board-title,
+:root[data-theme="coral"] .notes-day-label, :root[data-theme="coral"] .drawer h3 { font-weight: 500; letter-spacing: .004em; }
+/* Служебные подписи — моноширинный капс, как метаданные */
+:root[data-theme="coral"] .set-sub, :root[data-theme="coral"] .ed-card h4, :root[data-theme="coral"] .fh-cap,
+:root[data-theme="coral"] .fs-cap, :root[data-theme="coral"] .kb-links-cap, :root[data-theme="coral"] .kb-ac-cap,
+:root[data-theme="coral"] .g-hd {
+  font-family: var(--font-meta); text-transform: uppercase; letter-spacing: .05em; color: #8d8e91;
+}
+:root[data-theme="coral"] .g-hd b { font-family: var(--font-ui); color: #ffffff; letter-spacing: 0; }
+/* Шапка и нижнее меню — стеклянные полосы поверх холста */
+:root[data-theme="coral"] .topbar, :root[data-theme="coral"] .tl-headbox {
+  background: rgba(7, 8, 10, .62); border: var(--t-bw) solid var(--brd); box-shadow: rgba(255, 255, 255, .05) 0 1px 0 0 inset;
+  -webkit-backdrop-filter: blur(48px) saturate(1.4); backdrop-filter: blur(48px) saturate(1.4);
+}
+/* Кнопки: залитая — цвета режима с тёмным текстом, обычная — тёмная клавиша */
+:root[data-theme="coral"] .btn.primary, :root[data-theme="coral"] .fab, :root[data-theme="coral"] .fin-fab {
+  background: var(--accent); color: #07080a;
+  box-shadow: rgba(0, 0, 0, .03) 0 7px 3px 0, rgba(0, 0, 0, .25) 0 4px 4px 0;
+}
+:root[data-theme="coral"] .btn.primary { border-radius: 8px; }
+/* Круглые: «+» в углу, корзина «Структуры», ✓ и корзина редактора задачи
+   (999px, а не 50%: развёрнутая корзина «Удалить» остаётся пилюлей) */
+
+:root[data-theme="coral"] .icon-btn, :root[data-theme="coral"] .sync, :root[data-theme="coral"] .btn:not(.primary),
+:root[data-theme="coral"] .chip {
+  background: #111214; color: #e6e6e6;
+  box-shadow: rgba(255, 255, 255, .05) 0 1px 0 0 inset, rgba(255, 255, 255, .12) 0 0 0 1px, rgba(0, 0, 0, .2) 0 -1px 0 0 inset;
+}
+/* Выбранный чип — цвета режима (тёмная «клавиша» выше перебивала его фон,
+   а текст на нём тёмный — выбранный чип становился невидимым) */
+/* Корзина «Структуры» — красная поверх тёмной клавиши */
+:root[data-theme="coral"] .kb-board .btn.danger.kb-trash {
+  border-radius: 28px;  /* круглая, как «+»: общее правило кнопок давало 8px */
+  background: linear-gradient(135deg, #e5484d, #9f1d22); color: #fff;
+  box-shadow: 0 8px 20px rgba(229, 72, 77, .35), 0 16px 32px rgba(229, 72, 77, .2), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+:root[data-theme="coral"] .chip.on { background: var(--accent); box-shadow: rgba(0, 0, 0, .25) 0 2px 4px; }
+:root[data-theme="coral"] .chip.pr1.on { background: var(--p1); }
+:root[data-theme="coral"] .chip.pr2.on { background: var(--p2); }
+:root[data-theme="coral"] .chip.pr3.on { background: var(--p3); }
+:root[data-theme="coral"] .btn:not(.primary) { border-radius: 8px; }
+/* Режимы — сегментированный переключатель, выбранный — плашка цвета режима */
+:root[data-theme="coral"] .modes { background: #111214; box-shadow: rgba(255, 255, 255, .08) 0 0 0 1px inset; }
+:root[data-theme="coral"] .mode-blob { background: var(--mode-blob-color, var(--accent)) !important; box-shadow: rgba(0, 0, 0, .25) 0 2px 4px !important; }
+:root[data-theme="coral"] .modes button.on { color: #07080a; text-shadow: none; font-weight: 600; }
+/* Сегодня — коралловая метка */
+:root[data-theme="coral"] .g-hd.today { background: color-mix(in srgb, var(--accent) 20%, #07080a); box-shadow: color-mix(in srgb, var(--accent) 45%, transparent) 0 0 0 1px inset; }
+:root[data-theme="coral"] .g-hd.today b { color: var(--accent); }
+/* Поля ввода — колодцы: белая дымка 5%, радиус 8 */
+:root[data-theme="coral"] input[type="text"], :root[data-theme="coral"] input[type="search"],
+:root[data-theme="coral"] textarea, :root[data-theme="coral"] select,
+:root[data-theme="coral"] .kb-q, :root[data-theme="coral"] .kb-editor, :root[data-theme="coral"] .ed-card {
+  background-color: rgba(255, 255, 255, .05); border-radius: 8px;
+}
+/* Залитые кнопки цвета режима — с тёмным текстом */
+:root[data-theme="coral"] { --on-accent: #07080a; }
+
+:root[data-theme="coral"] .cell { border-radius: 6px; }
+:root[data-theme="coral"] .sync-alert { background: #452324; color: #ffd6d6; box-shadow: rgba(255, 99, 99, .4) 0 0 0 1px inset; }
+:root[data-theme="coral"] ::selection { background: rgba(255, 99, 99, .35); }
+
+/* Дуга и область захвата имеют разные размеры. */
+:is(.dock-handle, .pane-move-handle) {
+  --h-gap: 3px; --h-size: 21px; --h-target: 32px;
+  --h-color: color-mix(in srgb, var(--accent) 68%, transparent);
+  top: var(--h-gap); left: var(--h-gap);
+  width: var(--h-target); height: var(--h-target);
+}
+:is(.dock-handle, .pane-move-handle)::before {
+  --h-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 20v-5A13 13 0 0 1 15 2h5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  content: ''; position: absolute; top: 0; left: 0; width: var(--h-size); height: var(--h-size);
+  pointer-events: none; background-color: var(--h-color);
+  -webkit-mask: var(--h-arc) center / contain no-repeat;
+  mask: var(--h-arc) center / contain no-repeat;
+  transition: background-color .2s, transform .15s;
+}
+:is(.dock-handle, .pane-move-handle):active::before { transform: scale(.92); }
+@media (max-width: 720px) {
+  :is(.dock-handle, .pane-move-handle) { --h-target: 44px; --h-size: 24px; }
+}
+
+
+/* ══ Сдержанный акцент ══
+   Цвет режима — только у главного на экране: пилюля меню, «+», сегодняшний
+   день, отсвет фона и кромка стекла. Заголовки белые, второстепенные
+   кнопки — нейтральное стекло, уголки панелей приглушены. */
+:root[data-theme] .topbar::before, :root[data-theme] :is(.kb-board-title, .kb-title, .ed-title) { color: var(--text); }
+.fp-total .fp-total-time { color: var(--text); }
+.hm-link { color: var(--dim) !important; }
+.hm-link:hover { color: var(--text) !important; }
+.fp-play, .home-view .hm-fp .fp-play {
+  background: rgba(255, 255, 255, .14); color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), inset 0 1px 0 rgba(255, 255, 255, .3), 0 8px 20px rgba(0, 0, 0, .35);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.fp-play svg { fill: currentColor; margin-left: 3px; }
+.seg-ind { background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.fin-tab.on { background: rgba(255, 255, 255, .16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.eds-tabs button[aria-pressed="true"] { color: #fff !important; box-shadow: none !important; }
+
+/* ══ Панель новой задачи ══
+   Плотное тёмное стекло, как панели задач (не серое и не просвечивает
+   меню); внутри — без серых подложек: поле ввода и блок «Дни» лежат
+   прямо на панели, разделены тонкой линией. */
+:root[data-theme] .sheet { background: color-mix(in srgb, #0b0c0e 94%, transparent); }
+.qx-builder .qx-title { background: transparent !important; border-radius: 0; padding-left: 2px; padding-right: 2px;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--text) 10%, transparent); }
+.qx-pop { background: transparent; padding: 10px 2px 4px; border-radius: 0; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent); }
+.qx-pop .q-day { background: color-mix(in srgb, var(--text) 4%, transparent); }
+
+
+/* OBSIDIAN: only the neutral background and glass surfaces are redesigned.
+   Restore all functional colors, original status shapes and mode accents. */
+:root[data-theme="coral"], :root[data-theme="coral"] body {
+  --bg: #000000;
+  --bg-mesh: none;
+  --text: #fafafa;
+  --dim: #a8a8a8;
+  --glass: color-mix(in srgb, #0b0b0b calc(var(--panel-a, .1) * 100%), transparent);
+  --card: rgba(255,255,255,.065);
+  --brd: rgba(255,255,255,.16);
+  --panel-solid: #101010;
+  --shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 32px -16px rgba(0,0,0,.7);
+  --inner-glow: 0 0 0 transparent;
+  --t-bw: 2px;
+}
+:root[data-theme="coral"] { --mode-glow: 0%; }
+html[data-theme="coral"] { background: var(--bg); }
+:root[data-theme="coral"] body { background: var(--bg); }
+:root[data-theme="coral"] .glass:not(.pskinned) {
+  -webkit-backdrop-filter: blur(calc(16px * var(--panel-blur-k, 1))) saturate(calc(1 + .4 * var(--panel-blur-k, 1)));
+  backdrop-filter: blur(calc(16px * var(--panel-blur-k, 1))) saturate(calc(1 + .4 * var(--panel-blur-k, 1)));
+}
+:root[data-theme="coral"] :is(.topbar,.tl-headbox):not(.pskinned) {
+  background: var(--glass);
+  border: var(--t-bw) solid var(--brd);
+  -webkit-backdrop-filter: blur(calc(16px * var(--panel-blur-k, 1)));
+  backdrop-filter: blur(calc(16px * var(--panel-blur-k, 1)));
+}
+@media (max-width: 720px) {
+  :root[data-theme="coral"] .glass:not(.pskinned) {
+    -webkit-backdrop-filter: blur(calc(10px * var(--panel-blur-k,1))) saturate(calc(1 + .4 * var(--panel-blur-k, 1)));
+    backdrop-filter: blur(calc(10px * var(--panel-blur-k,1))) saturate(calc(1 + .4 * var(--panel-blur-k, 1)));
+  }
+}
+/* Fixed wallpaper layer, separate from task/layout/scrolling layers. */
+body::before { display: none !important; }
+#appWallpaper {
+  --wallpaper-image: url('../assets/desktop-wallpaper-v4.png');
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-image: var(--wallpaper-image);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: var(--wallpaper-opacity, 1);
+}
+/* Цвет получают линии. Маска скрывает сплошную заливку до загрузки обоев. */
+#appWallpaper:not(.has-custom-wallpaper) {
+  background-color: var(--accent);
+  background-blend-mode: multiply;
+  mask: var(--wallpaper-image) center / cover no-repeat;
+}
+
+/* Светлая поверхность «Коралла». */
+:root[data-theme="coral"][data-surf="light"],
+:root[data-theme="coral"][data-surf="light"] body {
+  color-scheme: light;
+  --bg: #eef0f4;
+  --text: #20242d;
+  --dim: #535e70;
+  --glass: color-mix(in srgb, #fff calc(var(--panel-a, .1) * 100%), transparent);
+  --panel-solid: #f9fafe;
+  --card: rgba(32, 42, 58, .055);
+  --brd: #cbd1db;
+  --shadow: inset 0 1px 0 #fff, 0 12px 32px -20px rgba(41, 52, 74, .32);
+  --c-todo: #758195;
+  --c-done: #167248;
+  --c-started: #855009;
+  --c-skipped: #ad343b;
+  --c-postponed: #175f96;
+  --on-accent: #20242d;
+  --sb-label-bg: color-mix(in srgb, var(--accent) 23%, #fff);
+}
+:root[data-surf="light"] #appWallpaper {
+  --wallpaper-image: url('../assets/desktop-wallpaper-light.png');
+}
+:root[data-surf="light"] #appWallpaper:not(.has-custom-wallpaper) {
+  background-blend-mode: screen;
+}
+:root[data-theme][data-surf="light"] :is(.sheet, .auth, .drawer, .searchpanel, .cmenu):not(.pskinned) {
+  background: var(--panel-solid);
+  border-color: var(--brd);
+}
+:root[data-theme][data-surf="light"] :is(.icon-btn, .sync, .btn:not(.primary), .chip:not(.on), .modes) {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--brd);
+}
+:root[data-theme][data-surf="light"] :is(input[type="text"], input[type="search"], textarea, select, .kb-q, .kb-editor, .ed-card) {
+  background-color: var(--card);
+  color: var(--text);
+}
+:root[data-surf="light"] .kb-bsearch {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--brd);
+}
+:root[data-surf="light"] .kb-bsearch:focus-within {
+  box-shadow: inset 0 0 0 2px var(--brd);
+}
+:root[data-theme][data-surf="light"] :is(.g-hd b, .hm-hello b, .fp-play, .home-view .hm-fp .fp-play, .fin-tab.on) {
+  color: var(--text);
+}
+:root[data-theme][data-surf="light"] .g-hd.today {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 16%, var(--panel-solid));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 38%, var(--brd));
+}
+:root[data-theme][data-surf="light"] .eds-tabs button[aria-pressed="true"] { color: var(--on-accent) !important; }
+:root[data-surf="light"] .hm-hi { background: none; color: var(--text); }
+:root[data-surf="light"] .hm-hello b em { color: color-mix(in srgb, var(--accent) 48%, var(--text)); }
+:root[data-surf="light"] :is(.hm-cnt, .hm-age:not(.old), .hm-sub, .hm-fweek-h, .hm-bg-next > span, .hm-bg-next > em) { color: var(--dim); }
+:root[data-surf="light"] :is(.fp-play, .home-view .hm-fp .fp-play, .seg-ind, .fin-tab.on) {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--brd);
+}
+
+/* Матовое белое стекло с оттенком папки. */
+:root[data-surf="light"] :is(.kb-fold, .kb-fcol) {
+  --folder-shadow: rgba(70, 85, 111, .23);
+}
+:root[data-surf="light"] .kf-back {
+  background:
+    repeating-linear-gradient(120deg, transparent 0 14px, #fff5 18px, transparent 30px),
+    linear-gradient(130deg, color-mix(in srgb, var(--gc) 24%, #fff), color-mix(in srgb, var(--gc) 45%, #eff2f8));
+}
+:root[data-surf="light"] :is(.kf-front, .kf-glass) {
+  background: linear-gradient(170deg,
+    color-mix(in srgb, var(--gc) 14%, rgb(255 255 255 / .80)),
+    color-mix(in srgb, var(--gc) 10%, rgb(255 255 255 / .87)));
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+:root[data-surf="light"] .kf-glass {
+  box-shadow: inset 0 0 0 var(--t-bw, 2px) var(--brd), 0 18px 34px -12px var(--folder-shadow);
+}
+:root[data-surf="light"] .kb-fcol.kb-drop-over .kf-glass {
+  box-shadow: inset 0 0 0 2px var(--gc), 0 18px 34px -12px var(--folder-shadow);
+}
+:root[data-surf="light"] .kf-shade { box-shadow: 0 16px 30px -10px var(--folder-shadow); }
+:root[data-surf="light"] .kb-fold.mini .kf-shade { box-shadow: 0 10px 18px -8px var(--folder-shadow); }
+:root[data-surf="light"] .kf-paper { box-shadow: inset 0 -1px 0 #fff9, 0 6px 14px var(--folder-shadow); }
+:root[data-surf="light"] :is(.kf-name, .kf-hname, .kf-front .kb-bcol-input, .kb-fcol .kf-hbtn, .kb-fold .kf-hbtn) {
+  color: var(--text);
+}
+:root[data-surf="light"] :is(.kb-fold, .kb-fcol) .kf-hbtn {
+  --button-shade: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent);
+}
+:root[data-surf="light"] .kf-count {
+  background: color-mix(in srgb, var(--gc) 15%, #fff);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gc) 32%, var(--brd));
+}
+:root[data-surf="light"] .kf-title i { color: var(--dim); }
+:root[data-surf="light"] .kf-body > .empty { border-color: var(--brd); }
+:root[data-surf="light"] .kb-drag-fold { filter: drop-shadow(0 16px 22px rgba(70, 85, 111, .24)); }
+
+:root[data-surf="light"] #sidebar .sb-g0 { stop-color: #fff; }
+:root[data-surf="light"] #sidebar .sb-g1 { stop-color: #f4f6fa; }
+:root[data-surf="light"] #sidebar .sb-g2 { stop-color: #e7ebf2; }
+:root[data-surf="light"] #sidebar { --sb-outline: var(--brd); }
+:root[data-surf="light"] #sidebar :is(.sb-name, .sb-collapse) { color: var(--text); }
+:root[data-surf="light"] #sidebar .sb-it { color: var(--dim) !important; }
+:root[data-surf="light"] #sidebar .sb-it:is(:hover, .on) { color: var(--text) !important; }
+:root[data-surf="light"] #sidebar :is(.sb-collapse, .tb-ico, .sb-n) {
+  color: var(--dim);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--brd);
+}
+:root[data-surf="light"] #sidebar .sb-it.on .tb-ico {
+  background-color: var(--sb-label-bg);
+  color: var(--text);
+}

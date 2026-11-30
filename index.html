@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="coral" data-surf="dark" class="booting">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#040506">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Essential OS</title>
+  <meta name="apple-mobile-web-app-title" content="Essential OS">
+  <meta name="application-name" content="Essential OS">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <script>
+    /* Тема до первой отрисовки, чтобы при запуске не мелькал фон */
+    try {
+      var bt = JSON.parse(localStorage.getItem('rl_boot_theme') || 'null');
+      var r = document.documentElement;
+      if (bt && bt.surf === 'light') {
+        r.dataset.surf = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#eef0f4';
+      }
+    } catch (e) {}
+    /* страховка: если сборка приложения сорвалась, экран не остаётся пустым */
+    setTimeout(function () { document.documentElement.classList.remove('booting'); }, 8000);
+  </script>
+</head>
+<body data-surf="dark" data-font="m" data-view="week">
+
+<div id="appWallpaper" aria-hidden="true"></div>
+
+<div id="pullIndicator" class="pull-ind" role="status"><span class="pull-spin" aria-hidden="true"></span><span class="pull-status"></span></div>
+
+<div id="app">
+  <button id="syncAlert" class="sync-alert" type="button" hidden>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 19a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.7 8.6 4.7 4.7 0 0 1 17.5 19h-11zM11 8v5h2V8h-2zm0 7v2h2v-2h-2z"/></svg>
+      <span class="sa-text"></span>
+      <span class="sa-x" title="Скрыть" aria-label="Скрыть">✕</span>
+    </button>
+  <header class="topbar glass">
+    <div id="mobileViewNav" class="mobile-view-nav">
+      <button id="mobileViewTitle" type="button" aria-expanded="false" aria-controls="mobileViewMenu">
+        <span id="mobileViewLabel">Главная</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+      </button>
+    </div>
+    <div id="modes" class="modes" role="group" aria-label="Режим"></div>
+    <div class="wn-center">
+      <button id="prevWeek" class="icon-btn" type="button" title="Прошлая неделя">‹</button>
+      <button id="weekLabel" type="button" title="Сегодня"></button>
+      <button id="nextWeek" class="icon-btn" type="button" title="Следующая неделя">›</button>
+    </div>
+    <div class="wn-right">
+      <button type="button" id="widgetsBtn" class="icon-btn" title="Панель виджетов"></button>
+      <button id="searchBtn" class="icon-btn" type="button" title="Поиск">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button id="homeBtn" class="icon-btn" type="button" title="Главная">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      </button>
+      <button id="tasksBtn" class="icon-btn on" type="button" title="Задачи">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L6.8 5"/><path d="m3.5 12 1.2 1.2 2.1-2.2"/><path d="m3.5 18 1.2 1.2 2.1-2.2"/></svg>
+      </button>
+      <button id="kbBtn" class="icon-btn" type="button" title="База знаний">
+        <svg viewBox="-.5 0 24 24" fill="currentColor"><path d="M6 2h11a3 3 0 0 1 3 3v16a1 1 0 0 1-1 1H6a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v11.17c.31-.11.65-.17 1-.17h12V5a1 1 0 0 0-1-1H6zm0 14a1 1 0 0 0 0 2h12v-2H6z"/></svg>
+      </button>
+      <button id="finBtn" class="icon-btn" type="button" title="Финансы">
+        <svg viewBox=".5 0 24 24" fill="currentColor"><path d="M21 7H5a1 1 0 0 1 0-2h15a1 1 0 0 0 0-2H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-3 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+      </button>
+      <button id="ctBtn" class="icon-btn" type="button" title="Контакты">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </button>
+      <button id="settingsBtn" class="icon-btn" type="button" title="Настройки">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94 0 .31.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+      </button>
+      <button id="themeBtn" class="icon-btn" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Светлая тема" title="Сменить тему">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="theme-moon" transform="translate(.8 -.8)"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></g>
+          <g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></g>
+        </svg>
+      </button>
+      <button id="syncBtn" class="sync" type="button" title="Синхронизация">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/>
+        </svg>
+        <span class="dot"></span>
+      </button>
+    </div>
+  </header>
+  <nav id="mobileViewMenu" class="cmenu" aria-label="Разделы приложения"></nav>
+  
+  <div id="dockTop" class="dock"></div>
+  <div id="grid" class="week2"></div>
+  <section id="homeView" class="home-view" hidden></section>
+  <section id="contactsView" class="contacts-view glass" hidden></section>
+  <section id="financeView" class="finance-view" hidden></section>
+  <section id="kbView" class="kb-view" hidden></section>
+  <div id="dockBottom" class="dock">
+    <section id="notesPanel" class="notes-panel dock-panel glass"></section>
+    <section id="focusPanel" class="focus-panel dock-panel glass"></section>
+  </div>
+</div>
+<!-- Всё ниже — поверх #app (у него свой слой z-index: 1): кнопка «+»,
+     затемнение, панели, редактор, меню. Раньше #app не был закрыт, они
+     оказывались внутри его слоя и уходили под левое меню. -->
+
+<button id="addBtn" class="fab" type="button" title="Добавить задачу">+</button>
+<div id="backdrop" class="backdrop"></div>
+
+<form id="sheet" class="sheet">
+  <div id="sheetGrip" class="grip"></div>
+  <div id="qAlt" class="q-alt"></div>
+</form>
+
+<div id="editor" class="editor ed-v2" role="dialog" aria-label="Задача">
+  <header class="ed-head">
+    <div class="edh-main">
+      <span class="edh-eyebrow" id="edEyebrow">Задача</span>
+      <textarea id="edTitle" class="f-title edh-title" rows="1" maxlength="400" placeholder="Название задачи"></textarea>
+      <small id="edScheduleSuffix" hidden></small>
+    </div>
+    <div id="edBigDesktop" class="ed-range-slot"></div>
+    <div class="edh-actions">
+      <button id="edBig" class="btn edh-del edh-tog" type="button" title="Большая задача: делается по шагам" aria-label="Большая задача" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+      </button>
+      <button id="edWait" class="btn edh-del edh-tog" type="button" title="В ожидание: жду чужого действия" aria-label="В ожидание">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </button>
+      <button id="edDelete" class="btn edh-del" type="button" title="Удалить задачу" aria-label="Удалить задачу">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+      </button>
+      <button id="edConfirm" class="btn primary edh-save" type="button" title="Готово">Готово</button>
+    </div>
+  </header>
+  <div class="ed-scroll">
+    <section class="ed-sched" aria-label="Расписание">
+      <div class="eds-left">
+        <div class="eds-repeat">
+          <div class="eds-cap" id="edRepeatLabel">Повторения задачи</div>
+          <div class="eds-tabs" id="edFreq" role="group" aria-labelledby="edRepeatLabel"></div>
+        </div>
+        <div class="eds-opts" id="edFreqOpts"></div>
+        <div class="eds-clock" id="edClock" tabindex="-1" role="group" aria-label="Циферблат задачи"></div>
+      </div>
+      <div class="eds-right">
+        <p class="eds-sum" id="edSummary"></p>
+        <div class="eds-cal-wrap">
+          <section id="edBigRange" class="ed-big-range" aria-labelledby="edBigRangeTitle" hidden>
+            <div class="ed-range-copy">
+              <strong id="edBigRangeTitle">Задача сделана большой.</strong>
+              <p>Укажите сроки исполнения задачи.</p>
+            </div>
+            <button id="edBigPick" class="btn mini" type="button" aria-controls="edMonth">Указать сроки</button>
+            <div class="ed-range-dates">
+              <span class="ed-range-start" hidden>Начало: <time id="edBigStart"></time></span>
+              <span class="ed-range-end" hidden>Окончание: <time id="edBigEnd"></time></span>
+            </div>
+            <p id="edBigRangeHint" aria-live="polite"></p>
+          </section>
+          <div class="eds-cal" id="edMonth"></div>
+          <div class="eds-next" id="edNext">
+            <div class="eds-cap" id="edNextLabel">Ближайшие дни</div>
+            <div class="eds-next-body">
+              <div class="eds-next-list" id="edNextList" role="region" aria-labelledby="edNextLabel"></div>
+              <input id="edNextScroll" class="eds-next-scroll" type="range" min="0" value="0" aria-label="Прокрутка ближайших дней" aria-controls="edNextList" hidden>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="eds-foot" id="edFoot"></div>
+    </section>
+    <div class="ed-more">
+    <!-- Порядок — по важности: приоритет, теги, режим; заметки и
+         подзадачи; файлы, время и окна по дням -->
+    <div class="ed-card ed-c-prio">
+      <h4>Приоритет</h4>
+      <div class="chip-row" id="edPrio"></div>
+      <h4>Тип</h4>
+      <div class="chip-row" id="edType"></div>
+    </div>
+    <div class="ed-card ed-c-tags">
+      <h4>Теги</h4>
+      <div class="chip-row" id="edTags"></div>
+      <div class="chip-row" style="margin-top: 8px;">
+        <input id="edTagInput" class="chip-input" type="text" placeholder="+ тег">
+      </div>
+      <h4>Ссылки</h4>
+      <div class="chip-row" id="edLinks"></div>
+    </div>
+    <div class="ed-card ed-c-mode">
+      <h4>Режим</h4>
+      <div class="ed-modes" id="edMode" role="group" aria-label="Режим задачи"></div>
+    </div>
+    <div class="ed-card notes-card">
+      <h4>Заметки</h4>
+      <textarea id="edNotes" class="f-title notes-area" rows="3" placeholder="Заметки, ссылки, идеи…"></textarea>
+    </div>
+    <div class="ed-card ed-c-sub">
+      <h4>Подзадачи</h4>
+      <div id="edSub"></div>
+      <div class="chip-row" style="margin-top: 8px;">
+        <input id="edSubInput" class="chip-input" type="text" placeholder="+ подзадача">
+        <button id="edSubAdd" class="btn mini" type="button">＋</button>
+      </div>
+    </div>
+    <div class="ed-card">
+      <h4>Файлы</h4>
+      <div id="edFiles"></div>
+    </div>
+    <div class="ed-card">
+      <h4>Потраченное время</h4>
+      <div class="time-sessions" id="edSessions"></div>
+    </div>
+    <div class="ed-card ed-plan-card">
+      <h4>Окна по дням</h4>
+      <div id="edPlans" class="plan-list"></div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<div id="daySheet" class="sheet">
+  <div id="dayGrip" class="grip"></div>
+  <header class="ed-head">
+    <span id="daySheetTitle" class="ed-title"></span>
+    <span class="spacer"></span>
+    <button id="dayClose" class="btn" type="button">✕</button>
+  </header>
+  <div class="sheet-scroll">
+    <p id="daySheetEmpty" class="empty">Нет задач на этот день</p>
+    <ul id="daySheetList" class="tasks"></ul>
+  </div>
+</div>
+
+<aside id="drawer" class="drawer glass">
+  <div id="drawerMain">
+    <h3>Настройки</h3>
+    <button id="setThemes" class="set-item" type="button">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-.29.02-.58.05-.86 2.11 2.06 5.05 3.35 8.31 3.35 2.87 0 5.49-1.01 7.58-2.68C19.01 16.77 15.87 20 12 20z"/></svg>
+      <span>Оформление</span><span class="chev">›</span>
+    </button>
+    <button id="setTags" class="set-item" type="button">
+      <svg viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+      <span>Теги</span><span class="chev">›</span>
+    </button>
+    <button id="setSchedule" class="set-item" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 16H5V9h14v11ZM8 12h3v3H8v-3Zm5 0h3v3h-3v-3Z"/></svg>
+      <span>Стороннее расписание</span><span class="chev">›</span>
+    </button>
+    <button id="setSync" class="set-item" type="button">
+      <svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+      <span>Синхронизация</span><span class="chev">›</span>
+    </button>
+    <button id="setKeys" class="set-item" type="button">
+      <svg viewBox="0 0 24 24"><path d="M20 5H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 6H8v-2h8v2zm1-3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+      <span>Горячие клавиши</span><span class="chev">›</span>
+    </button>
+    <p class="drawer-note">Essential OS · v6.6</p>
+  </div>
+
+  <div id="drawerTheme" hidden>
+  <header class="drawer-sync-head">
+    <button id="themeBack" class="btn mini" type="button">←</button>
+    <h3>Оформление</h3>
+  </header>
+  <div class="set-sub">Фон (изображение)</div>
+  <div class="bg-upload-row">
+    <button id="bgUploadBtn" class="bg-upload-btn" type="button">Загрузить картинку</button>
+    <input id="bgFileInput" type="file" accept="image/*" hidden>
+    <button id="bgClearBtn" class="btn mini" type="button" aria-label="Убрать загруженную картинку">✕</button>
+  </div>
+  <div class="set-sub">Фон и панели</div>
+  <div class="bg-opacity-row">
+    <label class="bg-opacity-label" for="bgOpacitySlider">Фон</label>
+    <input id="bgOpacitySlider" class="bg-opacity-slider" type="range" min="0" max="1" step="0.05" value="1" aria-label="Непрозрачность фона">
+    <span class="bg-opacity-label" id="bgOpacityLabel">100%</span>
+  </div>
+  <div class="bg-opacity-row">
+    <label class="bg-opacity-label" for="panelOpacitySlider">Панели</label>
+    <input id="panelOpacitySlider" class="bg-opacity-slider" type="range" min="0" max="1" step="0.01" value="0.1" aria-label="Непрозрачность панелей">
+    <span class="bg-opacity-label" id="panelOpacityLabel">10%</span>
+  </div>
+  <div class="set-sub">Размер текста</div>
+  <div class="font-row" id="fontRow"></div>
+  <div class="set-sub" id="modeSettingsCap">Настройки режимов</div>
+  <div id="modeSettings" class="mode-settings-list"></div>
+</div>
+
+  <div id="drawerTags" hidden>
+    <header class="drawer-sync-head">
+      <button id="tagsBack" class="btn mini" type="button">←</button>
+      <h3>Теги</h3>
+    </header>
+    <textarea id="tagsBulk" class="tag-field" placeholder="Введите наименование тега..."></textarea>
+    <div class="chip-row">
+      <button id="tagsAdd" class="btn primary" type="button">Добавить теги</button>
+    </div>
+    <div class="tags-list" id="tagsList"></div>
+  </div>
+
+  <div id="drawerSchedule" hidden>
+    <header class="drawer-sync-head">
+      <button id="scheduleBack" class="btn mini" type="button" aria-label="Назад в настройки">←</button>
+      <h3>Стороннее расписание</h3>
+    </header>
+    <div class="schedule-import">
+      <span class="schedule-mode-label">Режим загрузки</span>
+      <div id="scheduleMode" class="schedule-seg schedule-mode" role="group" aria-label="Режим для загрузки"></div>
+      <div class="schedule-actions">
+        <button id="scheduleUpload" class="btn primary" type="button">Загрузить .ics</button>
+        <button id="scheduleReset" class="btn danger schedule-reset" type="button" aria-label="Удалить все импортированные занятия" disabled>Удалить все</button>
+      </div>
+      <input id="scheduleFile" type="file" accept=".ics,text/calendar" hidden>
+      <p class="hint">Новый файл заменяет импортированные занятия с сегодняшнего дня в выбранном режиме. Прошедшие записи сохраняются.</p>
+      <p id="scheduleStatus" class="schedule-status" role="status"></p>
+    </div>
+    <div class="schedule-controls">
+      <span>Занятия <b id="scheduleCount">0</b></span>
+      <div id="scheduleScope" class="schedule-seg" role="group" aria-label="Период расписания">
+        <button type="button" data-period="all" aria-pressed="true">Все даты</button>
+        <button type="button" data-period="upcoming" aria-pressed="false">Сегодня и позже</button>
+        <button type="button" data-period="past" aria-pressed="false">Прошедшие</button>
+      </div>
+    </div>
+    <div id="scheduleLessons"></div>
+  </div>
+
+  <div id="drawerSync" hidden>
+    <header class="drawer-sync-head">
+      <button id="syncBack" class="btn mini" type="button">←</button>
+      <h3>Синхронизация</h3>
+    </header>
+    <div id="syncPanel"></div>
+  </div>
+
+  <div id="drawerKeys" hidden>
+    <header class="drawer-sync-head">
+      <button id="keysBack" class="btn mini" type="button">←</button>
+      <h3>Горячие клавиши</h3>
+    </header>
+    <div id="keysRows"></div>
+    <p class="hint">Кликни по клавише, чтобы переназначить. Нажми Esc, чтобы сбросить.</p>
+  </div>
+</aside>
+
+<div id="searchPanel" class="searchpanel">
+  <div class="search-head">
+    <input id="searchInput" class="search-input" type="text" placeholder="Поиск по задачам, тегам, заметкам…" autocomplete="off">
+    <button id="searchClose" class="icon-btn" type="button" title="Закрыть">✕</button>
+  </div>
+  <div id="searchTags" class="search-tags"></div>
+  <div id="searchList" class="search-list"></div>
+</div>
+
+<div id="cellMenu" class="cmenu"></div>
+<div id="tagColorMenu" class="cmenu"></div>
+<div id="toast" class="toast"></div>
+
+<div id="timerPill" class="tpill">
+  <span class="tp-dot"></span>
+  <span class="tp-title"></span>
+  <span class="tp-time"></span>
+  <span class="tp-pom"></span>
+  <span class="spacer"></span>
+  <button class="tp-btn stop" type="button" title="Стоп">
+    <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+  </button>
+</div>
+
+<script type="module" src="js/app.js"></script>
+<!-- Формы папок «Структуры» (style.css: .kf-back, .kf-front) — в долях размера элемента -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="kfBack" clipPathUnits="objectBoundingBox"><path d="M0,.3 C0,.25 .025,.21 .07,.21 L.36,.21 C.41,.21 .433,.185 .465,.115 C.502,.034 .526,0 .575,0 L.93,0 C.975,0 1,.04 1,.1 L1,.9 C1,.96 .975,1 .93,1 L.07,1 C.025,1 0,.96 0,.9 Z"/></clipPath>
+  <clipPath id="kfFront" clipPathUnits="objectBoundingBox"><path d="M0,.15 C0,.06 .025,0 .07,0 L.33,0 C.38,0 .4,.02 .43,.08 C.46,.13 .48,.15 .53,.15 L.93,.15 C.975,.15 1,.2 1,.28 L1,.86 C1,.94 .975,1 .93,1 L.07,1 C.025,1 0,.94 0,.86 Z"/></clipPath>
+  <clipPath id="kfBackCol" clipPathUnits="objectBoundingBox"><path d="M0,.75 C0,.6 .03,.42 .07,.42 L.5,.42 C.55,.42 .57,.36 .6,.2 C.62,.06 .64,0 .68,0 L.94,0 C.98,0 1,.08 1,.25 L1,1 L0,1 Z"/></clipPath>
+</defs></svg>
+</body>
+</html>

@@ -1,0 +1,35 @@
+const shapes = {
+  bolt: '<path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  hourglass: '<path d="M6 3h12M6 21h12M7 3v3c0 3 3 4 5 6-2 2-5 3-5 6v3m10-18v3c0 3-3 4-5 6 2 2 5 3 5 6v3"/>',
+  flag: '<path d="M5 21V4m0 0c6-4 8 4 15 0v11c-7 4-9-4-15 0"/>',
+  check: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 2.5 2.5L16 9"/>',
+  tag: '<path d="M3 4h8l9.5 9.5-7 7L4 11V4Z"/><circle cx="8" cy="8" r="1"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+  eye: '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/>',
+  paperclip: '<path d="m9 13 6-6a2.3 2.3 0 0 1 3.2 3.2l-8 8a4 4 0 0 1-5.7-5.7l9-9a5 5 0 0 1 7 7l-8 8"/>',
+  link: '<path d="M10 13.5l4-4M9 15l-1.5 1.5a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m1 9a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5L15 9"/>',
+  graph: '<path d="m7.9 13.9 2.5-7m3.5-.4 3.8 4.1m-1 2.3-7.3 2m7.8.2-3.1 3.3"/><circle cx="6.8" cy="16" r="2"/><circle cx="11.5" cy="4.8" r="2"/><circle cx="18.6" cy="12.5" r="2"/><circle cx="12.7" cy="20" r="2"/>',
+  expand: '<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>',
+  warning: '<path d="M11 4a1.2 1.2 0 0 1 2 0l8.5 14A1.3 1.3 0 0 1 20.4 20H3.6a1.3 1.3 0 0 1-1.1-2ZM12 9v4m0 3v.1"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>',
+  marker: '<path d="m8 12 8-8 4 4-8 8-5 1 1-5Zm6-6 4 4M4 20h9"/>',
+  play: '<path d="m8 5 12 7-12 7Z"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>',
+  moon: '<path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/>',
+  notes: '<rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h4"/>',
+  cash: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.1m11.8 0h.1"/>',
+  bank: '<path d="m3 9 9-5 9 5H3m2 3v5m5-5v5m4-5v5m5-5v5M3 20h18"/>',
+  wallet: '<path d="M20 8h-3M20 8a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V7m17 1V6a2 2 0 0 0-2-2H6a2 2 0 1 0 0 4h14m1 4h-5a2 2 0 0 0 0 4h5"/>',
+  chart: '<path d="M4 4v16h16M7 15l4-4 3 2 6-6m-4 0h4v4"/>',
+  house: '<path d="m3 11 9-7 9 7m-2-2v11H5V9m5 11v-6h4v6"/>',
+  receipt: '<path d="M5 3v18l3-2 4 2 4-2 3 2V3l-3 2-4-2-4 2Zm4 6h6m-6 4h6"/>',
+};
+
+export function icon(name, size = '1em') {
+  return `<svg class="app-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[name]}</svg>`;
+}
